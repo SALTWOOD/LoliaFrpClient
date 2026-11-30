@@ -26,8 +26,6 @@ jobs:
         include:
           - rid: osx-arm64
             arch: arm64
-          - rid: osx-x64
-            arch: x64
 
     steps:
       - name: Checkout
