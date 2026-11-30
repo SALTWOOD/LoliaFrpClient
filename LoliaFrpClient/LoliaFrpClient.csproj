@@ -33,16 +33,24 @@
         <PackageReference Include="Sentry" Version="6.12.1"/>
     </ItemGroup>
 
-    <Target Name="GenerateSentryDsn" BeforeTargets="BeforeCompile">
-        <WriteLinesToFile File="$(IntermediateOutputPath)SentryDsn.g.cs"
-                          Lines="namespace LoliaFrpClient.Services%3B%0A%0Apublic static partial class CrashReporting%0A{%0A    private const string Dsn = &quot;$(SentryDsn)&quot;%3B%0A}%0A"
-                          Overwrite="true"
-                          WriteOnlyWhenDifferent="true"/>
-        <ItemGroup>
-            <Compile Include="$(IntermediateOutputPath)SentryDsn.g.cs"/>
-            <FileWrites Include="$(IntermediateOutputPath)SentryDsn.g.cs"/>
-        </ItemGroup>
-    </Target>
+    <PropertyGroup>
+        <SecretPropertyNames>SentryDsn</SecretPropertyNames>
+        <!--
+          上面得用 ; 分割
+        -->
+        <SecretPropertyNamesList>$(SecretPropertyNames.Replace(';', ','))</SecretPropertyNamesList>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <CompilerVisibleProperty Include="SecretPropertyNamesList"/>
+        <CompilerVisibleProperty Include="$(SecretPropertyNames)"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\LoliaFrpClient.SourceGenerators\LoliaFrpClient.SourceGenerators.csproj"
+                          OutputItemType="Analyzer"
+                          ReferenceOutputAssembly="false"/>
+    </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\LoliaFrpClient.Core\LoliaFrpClient.Core.csproj"/>

@@ -9,13 +9,14 @@ public static partial class CrashReporting
 
     public static void Start()
     {
-        if (_started || Dsn.Length == 0 || !AppSettings.Current.CrashReporting) return;
+        if (_started || !Secrets.TryGetValue("SentryDsn", out var dsn) || dsn.Length == 0 ||
+            !AppSettings.Current.CrashReporting) return;
 
         try
         {
             SentrySdk.Init(options =>
             {
-                options.Dsn = Dsn;
+                options.Dsn = dsn;
                 options.Release = UpdateChecker.CurrentVersionText;
                 options.IsGlobalModeEnabled = true;
                 options.AutoSessionTracking = false;

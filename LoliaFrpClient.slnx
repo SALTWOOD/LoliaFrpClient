@@ -4,4 +4,5 @@
     <Project Path="LoliaFrpClient/LoliaFrpClient.csproj"/>
     <Project Path="LoliaFrpClient.Desktop/LoliaFrpClient.Desktop.csproj"/>
     <Project Path="LoliaFrpClient.Android/LoliaFrpClient.Android.csproj"/>
+    <Project Path="LoliaFrpClient.SourceGenerators/LoliaFrpClient.SourceGenerators.csproj"/>
 </Solution>

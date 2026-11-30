@@ -16,6 +16,7 @@ jobs:
     runs-on: macos-15
 
     env:
+      SentryDsn: ${{ github.ref_type == 'tag' && secrets.SENTRY_DSN || '' }}
       HAS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}
       HAS_NOTARY_KEY: ${{ secrets.MACOS_NOTARY_KEY != '' }}
 
