@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LoliaFrpClient.Core;
+using LoliaFrpClient.Services;
 
 namespace LoliaFrpClient.ViewModels;
 
@@ -77,6 +78,7 @@ public sealed partial class TunnelDetailViewModel : ObservableObject
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "tunnel-detail.load");
             ErrorMessage = ex.Message;
         }
         finally
@@ -122,6 +124,7 @@ public sealed partial class TunnelDetailViewModel : ObservableObject
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "tunnel-detail.save-remark");
             ErrorMessage = ex.Message;
         }
         finally
@@ -157,6 +160,7 @@ public sealed partial class TunnelDetailViewModel : ObservableObject
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "tunnel-detail.delete");
             ErrorMessage = ex.Message;
         }
         finally

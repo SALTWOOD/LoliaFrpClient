@@ -390,8 +390,9 @@ internal sealed class FrpcProcessManager : IDisposable
         {
             StateChanged?.Invoke(tunnelName);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "frpc.state-changed");
             // A misbehaving subscriber must not break process management, and must not
             // propagate onto the stdout callback thread.
         }

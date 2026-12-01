@@ -113,6 +113,7 @@ public sealed partial class DownloadFrpcViewModel : ObservableObject, IDisposabl
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "frpc-install");
             StatusText = $"失败:{ex.Message}";
         }
         finally

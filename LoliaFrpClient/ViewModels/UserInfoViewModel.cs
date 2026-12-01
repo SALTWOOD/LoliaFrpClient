@@ -89,6 +89,7 @@ public sealed partial class UserInfoViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "user-info.check-in");
             message = ex.Message;
         }
         finally
@@ -121,6 +122,7 @@ public sealed partial class UserInfoViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "user-info.load");
             StatusMessage = ex.Message;
         }
         finally

@@ -292,6 +292,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "settings.sign-in");
             StatusMessage = $"登录失败:{ex.Message}";
         }
         finally
@@ -387,6 +388,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "settings.refresh-account");
             SetAccount(
                 ("登录状态", "已登录"),
                 ("API 地址", session.Options.BaseUrl),

@@ -97,6 +97,7 @@ public static class ApiCall
         }
         catch (Exception ex)
         {
+            ErrorReporting.Report(ex, "api-call");
             return new ApiResult<T> { Msg = ex.Message, Failure = ApiFailureKind.Unknown };
         }
     }

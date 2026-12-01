@@ -25,6 +25,8 @@ internal static class UpdateChecker
 
     public static string CurrentVersionText => $"v{FullText}";
 
+    public static bool IsPrereleaseBuild => IsPrerelease;
+
     public static async Task<ClientUpdate?> TryCheckAsync(CancellationToken cancellationToken = default)
     {
         if (IsPrerelease) return null;
@@ -47,8 +49,9 @@ internal static class UpdateChecker
         {
             throw;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "update-check");
             return null;
         }
     }

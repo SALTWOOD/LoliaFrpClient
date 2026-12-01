@@ -189,6 +189,7 @@ public sealed partial class FrpcManagerViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "frpc-manager.load");
             ErrorMessage = ex.Message;
         }
         finally

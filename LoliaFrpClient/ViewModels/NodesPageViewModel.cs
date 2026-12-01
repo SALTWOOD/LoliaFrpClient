@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LoliaFrpClient.Core;
+using LoliaFrpClient.Services;
 
 namespace LoliaFrpClient.ViewModels;
 
@@ -192,6 +193,7 @@ public sealed partial class NodesPageViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "nodes.load");
             ErrorMessage = ex.Message;
         }
         finally
@@ -262,6 +264,7 @@ public sealed partial class NodesPageViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "nodes.create");
             ErrorMessage = ex.Message;
         }
         finally

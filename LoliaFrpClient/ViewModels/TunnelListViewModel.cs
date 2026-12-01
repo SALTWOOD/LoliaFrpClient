@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LoliaFrpClient.Core;
+using LoliaFrpClient.Services;
 
 namespace LoliaFrpClient.ViewModels;
 
@@ -67,6 +68,7 @@ public sealed partial class TunnelListViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            CrashReporting.Capture(ex, "tunnel-list.load");
             _all.Clear();
             ErrorMessage = ex.Message;
         }
