@@ -43,6 +43,12 @@ internal sealed class AppSettings
 
     public bool CrashReporting { get; set; } = true;
 
+    // 点关闭按钮时藏到状态栏而不是退出；默认开，隧道留在后台继续跑。
+    public bool CloseToTray { get; set; } = true;
+
+    // 点最小化按钮时同样藏到状态栏。
+    public bool MinimizeToTray { get; set; } = true;
+
     public static string DefaultPath()
     {
         return Path.Combine(
@@ -65,7 +71,9 @@ internal sealed class AppSettings
                 UseDownloadMirror = UseDownloadMirror,
                 FrpcLastUpdateCheckUtc = FrpcLastUpdateCheckUtc,
                 AutoCheckUpdates = AutoCheckUpdates,
-                CrashReporting = CrashReporting
+                CrashReporting = CrashReporting,
+                CloseToTray = CloseToTray,
+                MinimizeToTray = MinimizeToTray
             };
 
             File.WriteAllText(_path, JsonSerializer.Serialize(snapshot, SettingsJsonContext.Default.SettingsSnapshot));
@@ -95,6 +103,8 @@ internal sealed class AppSettings
             // 反序列化会给 false,把「没配过」误当成「用户关掉了」。
             AutoCheckUpdates = snapshot.AutoCheckUpdates ?? true;
             CrashReporting = snapshot.CrashReporting ?? true;
+            CloseToTray = snapshot.CloseToTray ?? true;
+            MinimizeToTray = snapshot.MinimizeToTray ?? true;
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
@@ -120,6 +130,12 @@ internal sealed class AppSettings
 
         [JsonPropertyName("crash_reporting")]
         public bool? CrashReporting { get; set; }
+
+        [JsonPropertyName("close_to_tray")]
+        public bool? CloseToTray { get; set; }
+
+        [JsonPropertyName("minimize_to_tray")]
+        public bool? MinimizeToTray { get; set; }
     }
 }
 
