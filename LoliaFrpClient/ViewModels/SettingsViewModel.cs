@@ -57,6 +57,21 @@ public sealed partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool CrashReportingEnabled { get; set; }
 
+    /// <summary>Windows 桌面端才有的选项：开机自启与状态栏（系统托盘）。</summary>
+    public bool SupportsTrayOptions => StatusTray.IsSupported;
+
+    /// <summary>是否已登记开机自启。注册表是事实来源,进页面时现读。</summary>
+    [ObservableProperty]
+    public partial bool AutoStartEnabled { get; set; }
+
+    /// <summary>点窗口关闭按钮时藏到状态栏,而不是退出。</summary>
+    [ObservableProperty]
+    public partial bool CloseToTray { get; set; }
+
+    /// <summary>点最小化按钮时藏到状态栏。</summary>
+    [ObservableProperty]
+    public partial bool MinimizeToTray { get; set; }
+
     // 回读设置和用户改动都会走 OnAutoCheckUpdatesChanged,构造期那次不该写盘。
     private bool _settingsReady;
 
@@ -125,6 +140,14 @@ public sealed partial class SettingsViewModel : ViewModelBase
         AutoCheckUpdates = AppSettings.Current.AutoCheckUpdates;
         UseDownloadMirror = AppSettings.Current.UseDownloadMirror;
         CrashReportingEnabled = AppSettings.Current.CrashReporting;
+        if (SupportsTrayOptions)
+        {
+            // 开机自启的真身在注册表里，每次进页面都现读，不缓存成设置项。
+            AutoStartEnabled = AutoStart.IsEnabled();
+            CloseToTray = AppSettings.Current.CloseToTray;
+            MinimizeToTray = AppSettings.Current.MinimizeToTray;
+        }
+
         _settingsReady = true;
 
         RefreshFrpcCore();
@@ -157,6 +180,41 @@ public sealed partial class SettingsViewModel : ViewModelBase
         AppSettings.Current.CrashReporting = value;
         AppSettings.Current.Save();
         CrashReporting.SetEnabled(value);
+    }
+
+    partial void OnAutoStartEnabledChanged(bool value)
+    {
+        if (!_settingsReady) return;
+
+        if (AutoStart.SetEnabled(value))
+        {
+            StatusMessage = value
+                ? "已开启开机自启：登录 Windows 后自动启动并隐藏到状态栏。"
+                : "已关闭开机自启。";
+            return;
+        }
+
+        // 写注册表失败：把开关拨回原样，别让界面显示一个没生效的状态。
+        _settingsReady = false;
+        AutoStartEnabled = !value;
+        _settingsReady = true;
+        StatusMessage = "开机自启设置失败，请检查当前账户能否写入注册表。";
+    }
+
+    partial void OnCloseToTrayChanged(bool value)
+    {
+        if (!_settingsReady) return;
+
+        AppSettings.Current.CloseToTray = value;
+        AppSettings.Current.Save();
+    }
+
+    partial void OnMinimizeToTrayChanged(bool value)
+    {
+        if (!_settingsReady) return;
+
+        AppSettings.Current.MinimizeToTray = value;
+        AppSettings.Current.Save();
     }
 
     public event Action? InstallFrpcRequested;

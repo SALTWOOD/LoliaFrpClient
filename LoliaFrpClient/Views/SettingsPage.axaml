@@ -102,6 +102,33 @@
                 </StackPanel>
             </ui:FASettingsExpander>
 
+            <!-- ── 启动与状态栏（仅 Windows 桌面端） ── -->
+            <ui:FASettingsExpander Header="启动与状态栏" IsVisible="{Binding SupportsTrayOptions}">
+                <StackPanel Spacing="{DynamicResource SpaceMd}">
+                    <StackPanel Spacing="{DynamicResource SpaceXs}">
+                        <ToggleSwitch IsChecked="{Binding AutoStartEnabled}"
+                                      OnContent="开机时自动启动"
+                                      OffContent="开机时自动启动"
+                                      HorizontalAlignment="Left" />
+                        <TextBlock Text="登录 Windows 后自动启动客户端，启动后直接隐藏到状态栏。"
+                                   Classes="caption" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="{DynamicResource SpaceXs}">
+                        <ToggleSwitch IsChecked="{Binding CloseToTray}"
+                                      OnContent="关闭窗口时隐藏到状态栏"
+                                      OffContent="关闭窗口时隐藏到状态栏"
+                                      HorizontalAlignment="Left" />
+                        <ToggleSwitch IsChecked="{Binding MinimizeToTray}"
+                                      OnContent="最小化时隐藏到状态栏"
+                                      OffContent="最小化时隐藏到状态栏"
+                                      HorizontalAlignment="Left" />
+                        <TextBlock Text="隐藏后程序仍在后台运行，隧道不会断开。点击状态栏图标恢复窗口，右键菜单可退出。"
+                                   Classes="caption" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:FASettingsExpander>
+
             <ui:FASettingsExpander Header="后台保活" IsVisible="{Binding SupportsKeepAlive}">
                 <StackPanel Spacing="{DynamicResource SpaceMd}">
                     <ItemsControl ItemsSource="{Binding KeepAlive}" ItemTemplate="{StaticResource SettingsRow}" />
